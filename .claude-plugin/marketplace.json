@@ -8,7 +8,7 @@
     {
       "name": "anti-slop-code",
       "description": "Write intentional, minimal, context-aware code that avoids generic AI-generated patterns",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "category": "productivity",
       "source": "./plugins/anti-slop-code"
     },

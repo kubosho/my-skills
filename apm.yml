@@ -20,7 +20,7 @@ marketplace:
     - name: anti-slop-code
       source: ./plugins/anti-slop-code
       description: Write intentional, minimal, context-aware code that avoids generic AI-generated patterns
-      version: 3.0.0
+      version: 3.1.0
       category: productivity
     - name: anti-slop-comment
       source: ./plugins/anti-slop-comment
