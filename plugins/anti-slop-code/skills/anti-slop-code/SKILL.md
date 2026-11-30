@@ -1,6 +1,6 @@
 ---
 name: anti-slop-code
-description: Write intentional, minimal, context-aware code that avoids generic AI-generated patterns. Use this skill when refactoring code, when the user asks to simplify or clean up code, or when writing new code with explicit instructions to keep it simple or minimal. Also trigger when the user mentions "slop", "over-engineering", "too verbose", "unnecessary abstraction", or similar concerns about code quality. This skill helps produce code that reads like it was written by a thoughtful human engineer who understands the specific codebase and problem domain.
+description: Write intentional, minimal, context-aware code that avoids generic AI-generated patterns. Use this skill whenever writing, modifying, or refactoring code in any language, even when the user does not ask for simplicity, and when the user mentions "slop", "over-engineering", "too verbose", "unnecessary abstraction", or similar concerns about code quality. This skill helps produce code that reads like it was written by a thoughtful human engineer who understands the specific codebase and problem domain.
 model: opus
 ---
 
@@ -16,6 +16,8 @@ Before writing, answer three questions:
 
 Change only what was asked. Do not "improve" neighboring code, add docstrings to unchanged code, or leave entry/exit logging with no debugging purpose.
 
+Solve the problem in front of you, not the problem you imagine arriving next. Add a helper, base class, or indirection only when it removes duplication or pain that already exists.
+
 ## Inline One-Use Logic
 
 ```typescript
@@ -30,6 +32,12 @@ if (user.age >= 0 && user.age <= 150) { ... }
 ```
 
 The same rule covers every indirection with a single user: interfaces with only one implementation, wrapper functions that add a name but no logic (`isPositive(x)` vs `x > 0`), configurable parameters for values that never change, and re-exports or shims for removed code. Delete them.
+
+## Delete Unused Code Completely
+
+Remove code that is no longer used. Do not leave it commented out, behind a feature flag, or in a dead branch "just in case". Version control already keeps it.
+
+Do not add backward-compatibility paths for callers or behavior the user has not asked to preserve.
 
 ## Handle Errors That Can Actually Occur
 
